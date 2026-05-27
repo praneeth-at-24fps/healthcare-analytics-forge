@@ -1,0 +1,63 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Bronze layer - Raw data loaded from CSV files
+    database: healthcare_analytics
+    schema: bronze
+    tables:
+      - name: bronze_patients
+        description: Raw patient demographics and information
+        columns:
+          - name: id
+            description: Unique patient identifier
+            tests:
+              - unique
+              - not_null
+          - name: birthdate
+            description: Patient birth date
+          - name: gender
+            description: Patient gender
+          - name: race
+            description: Patient race
+          - name: ethnicity
+            description: Patient ethnicity
+            
+      - name: bronze_conditions
+        description: Raw medical conditions with SNOMED codes
+        columns:
+          - name: patient
+            description: Patient ID (foreign key)
+            tests:
+              - not_null
+          - name: startt
+            description: Condition start date
+          - name: stopp
+            description: Condition stop date (null if ongoing)
+          - name: code
+            description: SNOMED condition code
+          - name: description
+            description: Condition description
+            
+      - name: bronze_encounters
+        description: Raw healthcare encounters/visits
+        columns:
+          - name: id
+            description: Unique encounter identifier
+            tests:
+              - unique
+              - not_null
+          - name: patient
+            description: Patient ID (foreign key)
+            tests:
+              - not_null
+          - name: startt
+            description: Encounter start timestamp
+          - name: stopp
+            description: Encounter stop timestamp
+          - name: encounterclass
+            description: Type of encounter (ambulatory, emergency, etc)
+          - name: total_claim_cost
+            description: Total cost of the encounter
+          - name: payer_coverage
+            description: Amount covered by payer
